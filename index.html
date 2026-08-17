@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHER — Премиальная EdTech Платформа</title>
+  
+  <!-- Fonts: Syne (Headings) + Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --bg-dark: #090A0F;
+      --card-bg: rgba(18, 20, 29, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      
+      --accent-indigo: #6366F1;
+      --accent-purple: #A855F7;
+      --accent-cyan: #06B6D4;
+      
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      
+      --font-heading: 'Syne', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 100px;
+      
+      --transition-fast: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      outline: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT & UTILITIES
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 60px auto;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #F8FAFC 0%, var(--accent-indigo) 50%, var(--accent-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--radius-lg);
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Ambient Glow Spots */
+    .glow-spot {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    .glow-1 { top: -100px; left: -100px; width: 500px; height: 500px; background: var(--accent-indigo); }
+    .glow-2 { top: 400px; right: -100px; width: 450px; height: 450px; background: var(--accent-purple); }
+    .glow-3 { bottom: 100px; left: -50px; width: 400px; height: 400px; background: var(--accent-cyan); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
+      color: #FFF;
+      box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -4px rgba(168, 85, 247, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #A5B4FC;
+      margin-bottom: 20px;
+    }
+
+    .badge-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px var(--accent-cyan);
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION
+       ========================================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 20px 0;
+      transition: all var(--transition-smooth);
+    }
+
+    .header.scrolled {
+      padding: 12px 0;
+      background: rgba(9, 10, 15, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .burger-btn {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      width: 28px;
+      padding: 4px;
+      z-index: 101;
+    }
+
+    .burger-bar {
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-main);
+      border-radius: 2px;
+      transition: all var(--transition-fast);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding-top: 180px;
+      padding-bottom: 100px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    .hero-description {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 540px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual-wrapper {
+      position: relative;
+      perspective: 1000px;
+    }
+
+    .hero-card {
+      padding: 32px;
+      position: relative;
+      transform-style: preserve-3d;
+      box-shadow: 0 24px 80px -16px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .tutor-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+      padding: 2px;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .tutor-status {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 2px solid var(--bg-dark);
+    }
+
+    .tutor-details h4 { font-size: 1.1rem; font-weight: 700; }
+    .tutor-details p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .rating-tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rating-star { color: #F59E0B; }
+
+    .floating-badge {
+      position: absolute;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+      background: rgba(18, 20, 29, 0.9);
+      border: 1px solid var(--card-border);
+      animation: float 4s ease-in-out infinite alternate;
+    }
+
+    .float-top-right { top: -20px; right: -20px; }
+    .float-bottom-left { bottom: -20px; left: -20px; animation-delay: -2s; }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-12px); }
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .icon-box.indigo { background: rgba(99, 102, 241, 0.2); color: var(--accent-indigo); }
+    .icon-box.purple { background: rgba(168, 85, 247, 0.2); color: var(--accent-purple); }
+
+    /* ==========================================================================
+       5. STATS SECTION
+       ========================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .stat-card {
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       6. FEATURES SECTION
+       ========================================================================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .feature-card {
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-icon-wrapper {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.15));
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      color: var(--accent-indigo);
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       7. TUTORS SECTION
+       ========================================================================== */
+    .tutors-filter {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--accent-indigo);
+      color: var(--text-main);
+    }
+
+    .tutors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .tutor-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all var(--transition-fast);
+    }
+
+    .tutor-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .tutor-header {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .tutor-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #1E2235;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--accent-cyan);
+      border: 2px solid var(--card-border);
+    }
+
+    .tutor-name-role h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .tutor-name-role p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .tutor-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .tutor-tag {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+    }
+
+    .tutor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--card-border);
+      padding-top: 16px;
+      margin-top: 12px;
+    }
+
+    .tutor-price {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .tutor-price span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       8. COURSES SECTION
+       ========================================================================== */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .course-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .course-badge {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+
+    .badge-dev { background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); }
+    .badge-ai { background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); }
+    .badge-design { background: rgba(99, 102, 241, 0.15); color: var(--accent-indigo); }
+
+    .course-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .course-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .course-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* ==========================================================================
+       9. REVIEWS SECTION
+       ========================================================================== */
+    .reviews-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .review-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-indigo));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       10. BOOKING / CTA SECTION
+       ========================================================================== */
+    .cta-wrapper {
+      position: relative;
+      padding: 60px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(168, 85, 247, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .cta-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 10, 15, 0.6);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-input:focus {
+      border-color: var(--accent-indigo);
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--card-border);
+      padding: 60px 0 30px 0;
+      margin-top: 100px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-main);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--card-border);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE DESIGN (MEDIA QUERIES)
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-grid, .cta-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-description { margin: 0 auto 36px auto; }
+      .hero-buttons { justify-content: center; }
+      
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid, .tutors-grid, .courses-grid, .reviews-container { grid-template-columns: 1fr; }
+      
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 380px;
+        height: 100vh;
+        background: rgba(9, 10, 15, 0.95);
+        backdrop-filter: blur(24px);
+        border-left: 1px solid var(--card-border);
+        flex-direction: column;
+        justify-content: center;
+        padding: 40px;
+        transition: right var(--transition-smooth);
+      }
+
+      .nav-menu.active { right: 0; }
+      .burger-btn { display: flex; }
+      .nav-actions .btn { display: none; }
+    }
+
+    @media (max-width: 576px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .cta-wrapper { padding: 32px 20px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Ambient Glows -->
+  <div class="glow-spot glow-1"></div>
+  <div class="glow-spot glow-2"></div>
+  <div class="glow-spot glow-3"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        AETHER<span class="logo-dot"></span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#about" class="nav-link">О платформе</a></li>
+          <li><a href="#tutors" class="nav-link">Репетиторы</a></li>
+          <li><a href="#courses" class="nav-link">Курсы</a></li>
+          <li><a href="#reviews" class="nav-link">Отзывы</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#booking" class="btn btn-secondary">Войти</a>
+        <a href="#booking" class="btn btn-primary">Начать учиться</a>
+        
+        <button class="burger-btn" id="burger-btn" aria-label="Открыть меню">
+          <span class="burger-bar"></span>
+          <span class="burger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge hero-elem">
+          <span class="badge-pulse"></span>
+          Интеллектуальный подбор менторов
+        </div>
+
+        <h1 class="hero-title hero-elem">
+          Обучение <br>
+          <span class="gradient-text">нового поколения</span>
+        </h1>
+
+        <p class="hero-description hero-elem">
+          Персонализированная EdTech-платформа с ИИ-подбором экспертов из BigTech. Осваивайте востребованные навыки в 2.5 раза быстрее.
+        </p>
+
+        <div class="hero-buttons hero-elem">
+          <a href="#tutors" class="btn btn-primary">
+            Подобрать ментора
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="#about" class="btn btn-secondary">Как это работает</a>
+        </div>
+      </div>
+
+      <div class="hero-visual-wrapper hero-elem">
+        <div class="glass-card hero-card" id="tilt-card">
+          <div class="hero-card-header">
+            <div class="tutor-info">
+              <div class="avatar-wrapper">
+                <div class="avatar-img">AS</div>
+                <span class="tutor-status"></span>
+              </div>
+              <div class="tutor-details">
+                <h4>Александр С.</h4>
+                <p>Senior AI Engineer @ Ex-FAANG</p>
+              </div>
+            </div>
+            <div class="rating-tag">
+              <span class="rating-star">★</span> 4.98
+            </div>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; margin-bottom: 16px;">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">Ближайший слот для записи:</p>
+            <p style="font-size: 0.95rem; font-weight: 600; color: var(--accent-cyan);">Сегодня, в 19:00 (МСК)</p>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.05); color: var(--text-muted);">Python</span>
+            <span style="font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.05); color: var(--text-muted);">Machine Learning</span>
+            <span style="font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.05); color: var(--text-muted);">System Design</span>
+          </div>
+
+          <div class="floating-badge float-top-right">
+            <div class="icon-box indigo">98%</div>
+            <div>
+              <p style="font-size: 0.8rem; font-weight: 700;">Успешных кейсов</p>
+              <p style="font-size: 0.7rem; color: var(--text-muted);">по трудоустройству</p>
+            </div>
+          </div>
+
+          <div class="floating-badge float-bottom-left">
+            <div class="icon-box purple">AI</div>
+            <div>
+              <p style="font-size: 0.8rem; font-weight: 700;">Smart Match</p>
+              <p style="font-size: 0.7rem; color: var(--text-muted);">Точность подбора 99%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="glass-card stat-card">
+          <div class="stat-number gradient-text" data-target="98">0</div>
+          <p class="stat-label">% трудоустроенных учеников</p>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-number gradient-text" data-target="250">0</div>
+          <p class="stat-label">+ топовых менторов</p>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-number gradient-text" data-target="15">0</div>
+          <p class="stat-label">k+ проведенных уроков</p>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-number gradient-text" data-target="4.9">0</div>
+          <p class="stat-label">Средний рейтинг преподавателей</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="section-padding" id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge"><span class="badge-pulse"></span> Почему AETHER</div>
+        <h2 class="section-title">Технологии на службе <span class="gradient-text">вашего прогресса</span></h2>
+        <p class="section-subtitle">Мы переосмыслили онлайн-образование, избавившись от устаревших вебинаров в пользу персональной траектории.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>AI Smart Match</h3>
+          <p>Алгоритм анализирует ваши цели, текущие знания и психотип, подбирая идеально подходящего ментора за 30 секунд.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Практика 80/20</h3>
+          <p>Минимум абстрактной теории. Каждое занятие строится на решении реальных задач из индустрии и разборе вашего кода/кейса.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Интерактивная IDE</h3>
+          <p>Встроенная платформа для совместной работы в реальном времени с поддержкой AI-ассистента и автопроверкой заданий.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUTORS SECTION -->
+  <section class="section-padding" id="tutors">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge"><span class="badge-pulse"></span> Экспертный состав</div>
+        <h2 class="section-title">Учитесь у тех, кто <span class="gradient-text">создает индустрию</span></h2>
+        <p class="section-subtitle">Действующие Lead & Senior специалисты из ведущих международных IT-компаний.</p>
+      </div>
+
+      <div class="tutors-filter">
+        <button class="filter-btn active" data-filter="all">Все направления</button>
+        <button class="filter-btn" data-filter="dev">Разработка</button>
+        <button class="filter-btn" data-filter="ai">AI & Data Science</button>
+        <button class="filter-btn" data-filter="design">Дизайн & Product</button>
+      </div>
+
+      <div class="tutors-grid">
+        <div class="glass-card tutor-card" data-category="ai">
+          <div>
+            <div class="tutor-header">
+              <div class="tutor-avatar">ЕК</div>
+              <div class="tutor-name-role">
+                <h3>Елена Ковалева</h3>
+                <p>Lead ML Research @ Ex-Yandex</p>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Специализируется на LLM, трансформерах и внедрении AI-решений в существующий бизнес.</p>
+            <div class="tutor-tags">
+              <span class="tutor-tag">PyTorch</span>
+              <span class="tutor-tag">LLMs</span>
+              <span class="tutor-tag">NLP</span>
+            </div>
+          </div>
+          <div class="tutor-footer">
+            <div class="tutor-price">4 500 ₽ <span>/ час</span></div>
+            <a href="#booking" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">Записаться</a>
+          </div>
+        </div>
+
+        <div class="glass-card tutor-card" data-category="dev">
+          <div>
+            <div class="tutor-header">
+              <div class="tutor-avatar" style="color: var(--accent-indigo);">МВ</div>
+              <div class="tutor-name-role">
+                <h3>Михаил Волков</h3>
+                <p>Principal Architect @ Fintech</p>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Помогаю с высоконагруженными системами, микросервисами и подготовкой к System Design интервью.</p>
+            <div class="tutor-tags">
+              <span class="tutor-tag">Go</span>
+              <span class="tutor-tag">Kubernetes</span>
+              <span class="tutor-tag">System Design</span>
+            </div>
+          </div>
+          <div class="tutor-footer">
+            <div class="tutor-price">5 000 ₽ <span>/ час</span></div>
+            <a href="#booking" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">Записаться</a>
+          </div>
+        </div>
+
+        <div class="glass-card tutor-card" data-category="design">
+          <div>
+            <div class="tutor-header">
+              <div class="tutor-avatar" style="color: var(--accent-purple);">ДР</div>
+              <div class="tutor-name-role">
+                <h3>Дарья Романова</h3>
+                <p>Design Lead @ Global Design Agency</p>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Обучаю проектированию продуктовых систем, сложным UI-анимациям и подготовке сильного портфолио.</p>
+            <div class="tutor-tags">
+              <span class="tutor-tag">Figma</span>
+              <span class="tutor-tag">UX Research</span>
+              <span class="tutor-tag">Design Systems</span>
+            </div>
+          </div>
+          <div class="tutor-footer">
+            <div class="tutor-price">3 800 ₽ <span>/ час</span></div>
+            <a href="#booking" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">Записаться</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES SECTION -->
+  <section class="section-padding" id="courses">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge"><span class="badge-pulse"></span> Интенсивные программы</div>
+        <h2 class="section-title">Флагманские <span class="gradient-text">курсы & треки</span></h2>
+        <p class="section-subtitle">Сбалансированные программы обучения с сопровождением персонального наставника.</p>
+      </div>
+
+      <div class="courses-grid">
+        <div class="glass-card course-card">
+          <div>
+            <span class="course-badge badge-ai">AI & Data</span>
+            <h3>Senior Machine Learning Engineer</h3>
+            <p>От базовой математики до развертывания собственнических LLM-моделей в продакшен.</p>
+            <div class="course-meta">
+              <span>⏱ 6 месяцев</span>
+              <span>⚡️ 12 проектов</span>
+            </div>
+          </div>
+          <a href="#booking" class="btn btn-primary" style="width: 100%;">Узнать программу</a>
+        </div>
+
+        <div class="glass-card course-card">
+          <div>
+            <span class="course-badge badge-dev">Development</span>
+            <h3>Fullstack Web Architect</h3>
+            <p>Глубокое погружение в React, Node.js, микрофронтенды и облачные инфраструктуры.</p>
+            <div class="course-meta">
+              <span>⏱ 8 месяцев</span>
+              <span>⚡️ 16 проектов</span>
+            </div>
+          </div>
+          <a href="#booking" class="btn btn-primary" style="width: 100%;">Узнать программу</a>
+        </div>
+
+        <div class="glass-card course-card">
+          <div>
+            <span class="course-badge badge-design">Design</span>
+            <h3>Product Design & Systems</h3>
+            <p>Создание продуктовых интерфейсов, проведение исследований и менеджмент дизайн-команд.</p>
+            <div class="course-meta">
+              <span>⏱ 4 месяца</span>
+              <span>⚡️ 8 проектов</span>
+            </div>
+          </div>
+          <a href="#booking" class="btn btn-primary" style="width: 100%;">Узнать программу</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section class="section-padding" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge"><span class="badge-pulse"></span> Истории успеха</div>
+        <h2 class="section-title">Что говорят <span class="gradient-text">наши студенты</span></h2>
+      </div>
+
+      <div class="reviews-container">
+        <div class="glass-card review-card">
+          <p class="review-text">«Благодаря подготовке с Михаилом за 2 месяца подтянул System Design и сдал оффер в международный финтех с повышением х2 по ЗП!»</p>
+          <div class="review-author">
+            <div class="author-avatar">АМ</div>
+            <div>
+              <h4 style="font-size: 0.95rem;">Алексей Морозов</h4>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Middle -> Senior Developer</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card review-card">
+          <p class="review-text">«Платформа подобрала мне ментора Елену. Практический подход и ревью кода вывели понимание машинного обучения на совершенно новый уровень.»</p>
+          <div class="review-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));">КЕ</div>
+            <div>
+              <h4 style="font-size: 0.95rem;">Кристина Егорова</h4>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Data Scientist</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card review-card">
+          <p class="review-text">«Удобно, что нет бесконечной теории. Каждая встреча — это решение проблем реального проекта. Экономит кучу времени.»</p>
+          <div class="review-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, var(--accent-indigo), #10B981);">ИТ</div>
+            <div>
+              <h4 style="font-size: 0.95rem;">Илья Тимофеев</h4>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Frontend Lead</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING / CTA SECTION -->
+  <section class="section-padding" id="booking">
+    <div class="container">
+      <div class="cta-wrapper">
+        <div class="cta-grid">
+          <div>
+            <div class="badge"><span class="badge-pulse"></span> Бесплатная консультация</div>
+            <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">Забронируйте <br><span class="gradient-text">пробный вводный урок</span></h2>
+            <p style="color: var(--text-muted); font-size: 1rem;">Мы поможем определить вашу текущую точку А, сформируем персональный план развития и подберем эксперта.</p>
+          </div>
+
+          <form class="cta-form" id="trial-form" onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами в течение 15 минут.');">
+            <input type="text" class="form-input" placeholder="Ваше имя" required>
+            <input type="email" class="form-input" placeholder="Telegram / Email" required>
+            <select class="form-input" style="color: var(--text-muted);">
+              <option value="" disabled selected>Интересующее направление</option>
+              <option value="dev">Frontend / Backend Разработка</option>
+              <option value="ai">Artificial Intelligence / Machine Learning</option>
+              <option value="design">UI/UX & Product Design</option>
+            </select>
+            <button type="submit" class="btn btn-primary" style="padding: 16px;">Получить консультацию</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="logo" style="margin-bottom: 16px;">AETHER<span class="logo-dot"></span></a>
+          <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 300px;">Премиальная образовательная экосистема для менторства и ускоренного профессионального роста.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Платформа</h4>
+          <ul class="footer-links">
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#tutors">Репетиторы</a></li>
+            <li><a href="#courses">Курсы</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Направления</h4>
+          <ul class="footer-links">
+            <li><a href="#">Python & AI</a></li>
+            <li><a href="#">System Design</a></li>
+            <li><a href="#">Frontend / React</a></li>
+            <li><a href="#">UX/UI Дизайн</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <ul class="footer-links">
+            <li><a href="#">support@aether.edu</a></li>
+            <li><a href="#">Telegram: @aether_edu</a></li>
+            <li><a href="#">Москва, Сити, Башня Федерация</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 AETHER EdTech Platform. Все права защищены.</p>
+        <p>Политика конфиденциальности | Публичная оферта</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT & GSAP ANIMATIONS -->
+  <script>
+    // GSAP Registration
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 1. Header Sticky Effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // 2. Mobile Menu Toggle
+    const burgerBtn = document.getElementById('burger-btn');
+    const navMenu = document.getElementById('nav-menu');
+
+    burgerBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    // Close menu on link click
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // 3. Hero Animations
+    const heroTl = gsap.timeline();
+    heroTl.from('.hero-elem', {
+      y: 40,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.15,
+      ease: 'power3.out',
+      delay: 0.2
+    });
+
+    // 4. Hero Card 3D Tilt Effect
+    const card = document.getElementById('tilt-card');
+    const wrapper = document.querySelector('.hero-visual-wrapper');
+
+    if (window.innerWidth > 992 && wrapper) {
+      wrapper.addEventListener('mousemove', (e) => {
+        const rect = wrapper.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        gsap.to(card, {
+          rotateY: x * 0.04,
+          rotateX: -y * 0.04,
+          ease: 'power1.out',
+          duration: 0.5
+        });
+      });
+
+      wrapper.addEventListener('mouseleave', () => {
+        gsap.to(card, {
+          rotateY: 0,
+          rotateX: 0,
+          ease: 'power2.out',
+          duration: 0.8
+        });
+      });
+    }
+
+    // 5. ScrollTrigger Animations for Cards and Sections
+    const animateOnScroll = (targets, vars) => {
+      gsap.utils.toArray(targets).forEach(item => {
+        gsap.from(item, {
+          ...vars,
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 85%',
+            toggleActions: 'play none none none'
+          }
+        });
+      });
+    };
+
+    animateOnScroll('.feature-card', { y: 50, opacity: 0, duration: 0.8, stagger: 0.2 });
+    animateOnScroll('.tutor-card', { y: 50, opacity: 0, duration: 0.8, stagger: 0.2 });
+    animateOnScroll('.course-card', { y: 50, opacity: 0, duration: 0.8, stagger: 0.2 });
+    animateOnScroll('.review-card', { y: 50, opacity: 0, duration: 0.8, stagger: 0.2 });
+
+    // 6. Animated Counter for Stats Section
+    const statNumbers = document.querySelectorAll('.stat-number');
+    statNumbers.forEach(num => {
+      const target = parseFloat(num.getAttribute('data-target'));
+      
+      ScrollTrigger.create({
+        trigger: num,
+        start: 'top 85%',
+        onEnter: () => {
+          gsap.to(num, {
+            innerText: target,
+            duration: 2,
+            snap: { innerText: 1 },
+            ease: 'power1.out',
+            onUpdate: function() {
+              if (target === 4.9) {
+                num.innerText = (this.targets()[0].innerText / 10).toFixed(1);
+              }
+            }
+          });
+        }
+      });
+    });
+
+    // 7. Tutor Filter Logic
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const tutorCards = document.querySelectorAll('.tutor-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        tutorCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+            gsap.fromTo(card, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
